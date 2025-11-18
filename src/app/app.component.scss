@@ -1,0 +1,307 @@
+/* Genel LoL teması */
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #e5e4dc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.lol-root {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b2735 0, #090a0f 60%, #000 100%);
+  position: relative;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.lol-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 4px 4px;
+  opacity: 0.25;
+}
+
+/* Header */
+.lol-header {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.lol-logo {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 1rem;
+  margin: 0;
+  color: #f5d67b;
+  text-shadow: 0 0 12px rgba(245, 214, 123, 0.6);
+}
+
+.lol-title {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.lol-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #c1c0b0;
+}
+
+/* Main */
+.lol-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+/* Card */
+.lol-card {
+  max-width: 720px;
+  width: 100%;
+  background: radial-gradient(circle at top left, rgba(245, 214, 123, 0.06), transparent 60%),
+    rgba(8, 11, 23, 0.95);
+  border-radius: 18px;
+  border: 1px solid rgba(245, 214, 123, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 18px 40px rgba(0, 0, 0, 0.8);
+  padding: 1.8rem 1.7rem 1.5rem;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+}
+
+.lol-card-header {
+  margin-bottom: 1.4rem;
+}
+
+.lol-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 214, 123, 0.7);
+  background: linear-gradient(
+    135deg,
+    rgba(245, 214, 123, 0.12),
+    rgba(245, 214, 123, 0.02)
+  );
+  color: #f5d67b;
+}
+
+.lol-badge-result {
+  border-color: rgba(125, 211, 252, 0.8);
+  color: #7dd3fc;
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.16), rgba(15, 23, 42, 0.5));
+}
+
+.lol-question {
+  margin: 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.lol-helper {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Choices */
+.lol-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lol-choice {
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(17, 24, 39, 0.95));
+}
+
+.lol-choice:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245, 214, 123, 0.7);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.5), rgba(15, 23, 42, 0.95));
+}
+
+.lol-choice--selected {
+  border-color: rgba(245, 214, 123, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(245, 214, 123, 0.4),
+    0 18px 45px rgba(245, 214, 123, 0.35);
+  background: linear-gradient(135deg, rgba(245, 214, 123, 0.35), rgba(17, 24, 39, 0.95));
+}
+
+.lol-choice-text {
+  font-size: 0.98rem;
+}
+
+/* Buttons */
+.lol-actions {
+  margin-top: 1.3rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lol-actions-center {
+  justify-content: center;
+}
+
+.lol-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(245, 214, 123, 0.8);
+  padding: 0.5rem 1.4rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  background: radial-gradient(circle at top, #f5d67b, #b88632);
+  color: #111827;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease,
+    background 0.12s ease;
+}
+
+.lol-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9);
+  filter: brightness(1.05);
+}
+
+.lol-btn-primary {
+}
+
+.lol-btn-secondary {
+  background: radial-gradient(circle at top, #0ea5e9, #0369a1);
+  border-color: rgba(125, 211, 252, 0.9);
+  color: #e5e7eb;
+}
+
+.lol-btn-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Result section */
+.lol-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.7fr);
+  gap: 1.2rem;
+  margin-top: 1rem;
+  align-items: stretch;
+}
+
+.lol-result-image-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  min-height: 220px;
+  background: radial-gradient(circle at center, #1f2937, #020617);
+  border: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+.lol-result-image {
+  position: absolute;
+  inset: 0;
+  background-position: center top;
+  background-size: cover;
+  filter: saturate(1.1) contrast(1.05);
+  transform: scale(1.02);
+}
+
+/* Şampiyon renk temaları */
+.champion-ahri {
+  box-shadow:
+    0 0 22px rgba(244, 114, 182, 0.45),
+    0 0 80px rgba(56, 189, 248, 0.35);
+}
+
+.champion-yasuo {
+  box-shadow:
+    0 0 22px rgba(59, 130, 246, 0.5),
+    0 0 80px rgba(15, 23, 42, 0.6);
+}
+
+.champion-lux {
+  box-shadow:
+    0 0 22px rgba(251, 191, 36, 0.6),
+    0 0 80px rgba(251, 146, 60, 0.4);
+}
+
+.champion-garen {
+  box-shadow:
+    0 0 22px rgba(74, 222, 128, 0.4),
+    0 0 80px rgba(59, 130, 246, 0.4);
+}
+
+.lol-result-text {
+  font-size: 0.98rem;
+  color: #d1d5db;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.lol-result-note {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Footer */
+.lol-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .lol-root {
+    padding: 1rem;
+  }
+
+  .lol-card {
+    padding: 1.4rem 1.1rem;
+  }
+
+  .lol-result {
+    grid-template-columns: 1fr;
+  }
+
+  .lol-result-image-wrapper {
+    min-height: 180px;
+  }
+}
